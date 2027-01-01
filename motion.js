@@ -40,7 +40,7 @@ window.addEventListener('hashchange',()=>{if(getRoute()!==current)setPage(getRou
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
 function updateProgress(){const full=document.documentElement.scrollHeight-window.innerHeight;$('.reading-progress').style.width=(full>0?Math.min(100,window.scrollY/full*100):0)+'%'}
 window.addEventListener('scroll',updateProgress,{passive:true});window.addEventListener('resize',updateProgress);
-$('#home-projects').innerHTML=['coox','retention','kpi','mba','payflow','makhana'].map(id=>bentoCard(projects.find(x=>x.id===id))).join('');
+$('#home-projects').innerHTML=['coox','retention','kpi','porter','payflow','makhana'].map(id=>bentoCard(projects.find(x=>x.id===id))).join('');
 const stages=[
  ['Frame','What problem would actually matter?','Start with the user, the business outcome and the constraint. Separate the symptom from the problem.','Problem statement · Success criteria'],
  ['Discover','What is the evidence?','Listen to users, inspect existing flows and compare alternatives. Look for patterns instead of isolated opinions.','Interviews · Journey maps · Competitor research'],

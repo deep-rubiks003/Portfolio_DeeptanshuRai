@@ -1,0 +1,2285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Porter Cloud Kitchen EcoSystem — Design System</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --porter-blue: #1B3A5C;
+    --porter-blue-light: #2A5A8C;
+    --porter-accent: #FF6B35;
+    --porter-accent-hover: #E85A2A;
+    --porter-green: #22C55E;
+    --porter-green-light: #DCFCE7;
+    --porter-red: #EF4444;
+    --porter-red-light: #FEE2E2;
+    --porter-yellow: #F59E0B;
+    --porter-yellow-light: #FEF3C7;
+    --porter-purple: #8B5CF6;
+    --porter-purple-light: #EDE9FE;
+    --gray-50: #F9FAFB;
+    --gray-100: #F3F4F6;
+    --gray-200: #E5E7EB;
+    --gray-300: #D1D5DB;
+    --gray-400: #9CA3AF;
+    --gray-500: #6B7280;
+    --gray-600: #4B5563;
+    --gray-700: #374151;
+    --gray-800: #1F2937;
+    --gray-900: #111827;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+    --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-800);
+    line-height: 1.6;
+  }
+
+  /* ============ NAVIGATION ============ */
+  .top-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 0 40px;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 12px;
+    font-weight: 800; font-size: 18px; color: var(--porter-blue);
+  }
+  .nav-brand .logo {
+    width: 36px; height: 36px; background: var(--porter-blue);
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 900; font-size: 16px;
+  }
+  .nav-tabs {
+    display: flex; gap: 4px; background: var(--gray-100); border-radius: 10px; padding: 4px;
+  }
+  .nav-tab {
+    padding: 8px 20px; border-radius: 8px; cursor: pointer;
+    font-size: 13px; font-weight: 600; color: var(--gray-500);
+    transition: all 0.2s; border: none; background: none;
+  }
+  .nav-tab:hover { color: var(--gray-700); background: rgba(255,255,255,0.5); }
+  .nav-tab.active { background: white; color: var(--porter-blue); box-shadow: var(--shadow-sm); }
+
+  /* ============ MAIN CONTENT ============ */
+  .main { padding-top: 64px; }
+  .section { display: none; padding: 40px; }
+  .section.active { display: block; }
+
+  .section-header {
+    max-width: 900px; margin: 0 auto 48px;
+    text-align: center;
+  }
+  .section-header .badge {
+    display: inline-block; padding: 6px 16px; border-radius: 20px;
+    font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .section-header h1 {
+    font-size: 36px; font-weight: 800; color: var(--gray-900);
+    margin-bottom: 12px; letter-spacing: -0.5px;
+  }
+  .section-header p {
+    font-size: 16px; color: var(--gray-500); max-width: 600px; margin: 0 auto;
+  }
+
+  /* ============ USER FLOW STYLES ============ */
+  .flow-container {
+    max-width: 1200px; margin: 0 auto;
+  }
+  .flow-selector {
+    display: flex; gap: 12px; justify-content: center; margin-bottom: 40px; flex-wrap: wrap;
+  }
+  .flow-btn {
+    padding: 10px 24px; border-radius: 10px; border: 2px solid var(--gray-200);
+    background: white; cursor: pointer; font-size: 14px; font-weight: 600;
+    color: var(--gray-600); transition: all 0.2s;
+  }
+  .flow-btn:hover { border-color: var(--porter-blue); color: var(--porter-blue); }
+  .flow-btn.active { border-color: var(--porter-blue); background: var(--porter-blue); color: white; }
+
+  .flow-diagram { display: none; }
+  .flow-diagram.active { display: block; }
+
+  .flow-visual {
+    display: flex; flex-direction: column; align-items: center; gap: 0;
+    padding: 32px;
+  }
+  .flow-node {
+    padding: 16px 28px; border-radius: var(--radius); font-size: 14px;
+    font-weight: 600; text-align: center; position: relative;
+    min-width: 220px; max-width: 320px;
+    transition: transform 0.2s;
+  }
+  .flow-node:hover { transform: scale(1.03); }
+  .flow-node.start {
+    background: var(--porter-blue); color: white; border-radius: 30px;
+  }
+  .flow-node.process {
+    background: white; border: 2px solid var(--gray-200); color: var(--gray-700);
+    box-shadow: var(--shadow-sm);
+  }
+  .flow-node.decision {
+    background: var(--porter-yellow-light); border: 2px solid var(--porter-yellow);
+    color: var(--gray-800); transform: rotate(0deg); border-radius: 4px;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    padding: 32px 48px; min-width: 200px;
+  }
+  .flow-node.decision:hover { transform: scale(1.03); }
+  .flow-node.action {
+    background: #EFF6FF; border: 2px solid #3B82F6; color: #1D4ED8;
+  }
+  .flow-node.success {
+    background: var(--porter-green-light); border: 2px solid var(--porter-green); color: #166534;
+    border-radius: 30px;
+  }
+  .flow-node.error {
+    background: var(--porter-red-light); border: 2px solid var(--porter-red); color: #991B1B;
+  }
+  .flow-node.system {
+    background: var(--porter-purple-light); border: 2px solid var(--porter-purple); color: #5B21B6;
+  }
+  .flow-arrow {
+    width: 2px; height: 28px; background: var(--gray-300); position: relative;
+  }
+  .flow-arrow::after {
+    content: ''; position: absolute; bottom: -6px; left: -5px;
+    border-left: 6px solid transparent; border-right: 6px solid transparent;
+    border-top: 8px solid var(--gray-300);
+  }
+  .flow-arrow-label {
+    font-size: 11px; color: var(--gray-400); font-weight: 600;
+    position: absolute; left: 14px; top: 4px; white-space: nowrap;
+  }
+  .flow-branch {
+    display: flex; gap: 40px; align-items: flex-start; justify-content: center;
+    position: relative;
+  }
+  .flow-branch-arm {
+    display: flex; flex-direction: column; align-items: center; gap: 0;
+  }
+  .flow-branch-label {
+    font-size: 12px; font-weight: 700; color: var(--gray-400);
+    padding: 4px 12px; border-radius: 12px; background: var(--gray-100);
+    margin-bottom: 8px;
+  }
+  .flow-horizontal-line {
+    height: 2px; background: var(--gray-300); width: 100%;
+    position: absolute; top: 0;
+  }
+  .flow-subtitle {
+    font-size: 11px; font-weight: 400; opacity: 0.8; margin-top: 4px;
+  }
+
+  /* ============ WIREFRAME STYLES ============ */
+  .wireframe-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 32px; max-width: 1400px; margin: 0 auto; padding: 0 20px;
+  }
+  .wireframe-card {
+    background: white; border-radius: var(--radius-lg); overflow: hidden;
+    box-shadow: var(--shadow-md); border: 1px solid var(--gray-200);
+  }
+  .wireframe-card-header {
+    padding: 16px 20px; border-bottom: 1px solid var(--gray-200);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .wireframe-card-header h3 {
+    font-size: 14px; font-weight: 700; color: var(--gray-700);
+  }
+  .wireframe-card-header .tag {
+    font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 6px;
+  }
+
+  /* Phone frame for wireframes */
+  .phone-frame {
+    width: 320px; margin: 20px auto; background: #FAFAFA;
+    border-radius: 24px; overflow: hidden;
+    border: 3px solid var(--gray-200);
+    position: relative;
+  }
+  .phone-frame .status-bar {
+    height: 28px; background: var(--gray-100); display: flex;
+    align-items: center; justify-content: center;
+    font-size: 11px; color: var(--gray-400); font-weight: 600;
+  }
+  .phone-frame .content { padding: 0; min-height: 540px; }
+
+  /* Wireframe elements */
+  .wf-header {
+    padding: 16px 20px; display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 2px solid var(--gray-200);
+  }
+  .wf-header .wf-title {
+    font-size: 16px; font-weight: 700; color: var(--gray-700);
+  }
+  .wf-block {
+    margin: 12px 16px; padding: 14px; border: 2px dashed var(--gray-300);
+    border-radius: 8px; background: white;
+  }
+  .wf-block-label {
+    font-size: 10px; font-weight: 700; color: var(--gray-400);
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;
+  }
+  .wf-line {
+    height: 10px; background: var(--gray-200); border-radius: 5px; margin: 6px 0;
+  }
+  .wf-line.short { width: 60%; }
+  .wf-line.medium { width: 80%; }
+  .wf-line.tiny { width: 40%; height: 8px; }
+  .wf-circle {
+    width: 40px; height: 40px; border-radius: 50%; background: var(--gray-200);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 14px; color: var(--gray-400);
+  }
+  .wf-button {
+    padding: 10px; border: 2px solid var(--gray-300); border-radius: 8px;
+    text-align: center; font-size: 12px; font-weight: 600; color: var(--gray-500);
+    background: var(--gray-100); margin-top: 8px;
+  }
+  .wf-button.primary {
+    background: var(--gray-300); color: var(--gray-600); border-color: var(--gray-400);
+  }
+  .wf-card {
+    border: 2px solid var(--gray-200); border-radius: 8px; padding: 12px;
+    margin: 8px 0; background: white;
+  }
+  .wf-img-placeholder {
+    height: 80px; background: var(--gray-200); border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; color: var(--gray-300); margin-bottom: 8px;
+  }
+  .wf-nav-bar {
+    display: flex; justify-content: space-around; padding: 10px 0;
+    border-top: 2px solid var(--gray-200); background: white;
+    position: absolute; bottom: 0; left: 0; right: 0;
+  }
+  .wf-nav-item {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .wf-nav-icon {
+    width: 24px; height: 24px; background: var(--gray-200); border-radius: 6px;
+  }
+  .wf-nav-icon.active { background: var(--gray-400); }
+  .wf-nav-text { font-size: 9px; color: var(--gray-400); font-weight: 600; }
+
+  .wf-row { display: flex; gap: 10px; align-items: center; }
+  .wf-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .wf-tag {
+    display: inline-block; padding: 4px 10px; border: 2px solid var(--gray-300);
+    border-radius: 20px; font-size: 10px; color: var(--gray-400);
+    font-weight: 600; margin: 2px;
+  }
+  .wf-input {
+    border: 2px solid var(--gray-300); border-radius: 6px; padding: 8px 12px;
+    font-size: 12px; color: var(--gray-400); background: white; width: 100%;
+  }
+  .wf-divider { height: 1px; background: var(--gray-200); margin: 12px 0; }
+
+  /* ============ UI SCREEN STYLES ============ */
+  .ui-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 40px; max-width: 1400px; margin: 0 auto; padding: 0 20px;
+  }
+  .ui-phone {
+    width: 375px; margin: 0 auto; background: white;
+    border-radius: 40px; overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25), 0 0 0 1px rgba(0,0,0,0.05);
+    position: relative;
+  }
+  .ui-phone .notch {
+    width: 150px; height: 28px; background: black; border-radius: 0 0 20px 20px;
+    margin: 0 auto; position: relative; z-index: 2;
+  }
+  .ui-phone .screen {
+    min-height: 680px; position: relative; overflow: hidden;
+    background: white;
+  }
+
+  /* UI Components */
+  .ui-status-bar {
+    padding: 8px 24px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; font-weight: 600; color: var(--gray-800);
+    background: white;
+  }
+  .ui-app-header {
+    padding: 12px 24px 16px; background: white;
+  }
+  .ui-greeting { font-size: 14px; color: var(--gray-500); font-weight: 500; }
+  .ui-user-name { font-size: 22px; font-weight: 800; color: var(--gray-900); margin-top: 2px; }
+
+  .ui-search {
+    margin: 0 24px 16px; padding: 12px 16px; background: var(--gray-100);
+    border-radius: 12px; display: flex; align-items: center; gap: 10px;
+    font-size: 14px; color: var(--gray-400);
+  }
+
+  .ui-meal-card {
+    margin: 0 24px 16px; background: white; border-radius: 16px;
+    overflow: hidden; box-shadow: var(--shadow-md); border: 1px solid var(--gray-100);
+  }
+  .ui-meal-img {
+    height: 160px; display: flex; align-items: center; justify-content: center;
+    font-size: 48px; position: relative;
+  }
+  .ui-meal-img .time-badge {
+    position: absolute; top: 12px; right: 12px; background: rgba(0,0,0,0.7);
+    color: white; padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 600;
+  }
+  .ui-meal-img .live-badge {
+    position: absolute; top: 12px; left: 12px; background: var(--porter-green);
+    color: white; padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; gap: 4px;
+    animation: pulse-badge 2s infinite;
+  }
+  @keyframes pulse-badge {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+  .ui-meal-body { padding: 16px; }
+  .ui-meal-title { font-size: 16px; font-weight: 700; color: var(--gray-900); }
+  .ui-meal-kitchen { font-size: 13px; color: var(--gray-500); margin-top: 2px; }
+  .ui-meal-meta {
+    display: flex; gap: 16px; margin-top: 10px; font-size: 12px; color: var(--gray-500);
+  }
+  .ui-meal-meta span { display: flex; align-items: center; gap: 4px; }
+
+  .ui-section-title {
+    padding: 0 24px; margin-bottom: 12px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .ui-section-title h3 { font-size: 16px; font-weight: 700; color: var(--gray-900); }
+  .ui-section-title a { font-size: 13px; color: var(--porter-accent); font-weight: 600; text-decoration: none; }
+
+  .ui-scroll-row {
+    display: flex; gap: 12px; padding: 0 24px; overflow-x: auto;
+    -webkit-overflow-scrolling: touch; padding-bottom: 4px;
+  }
+  .ui-kitchen-chip {
+    flex-shrink: 0; width: 140px; background: white; border-radius: 14px;
+    overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid var(--gray-100);
+  }
+  .ui-kitchen-chip-img {
+    height: 80px; display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+  }
+  .ui-kitchen-chip-body { padding: 10px; }
+  .ui-kitchen-chip-name { font-size: 13px; font-weight: 700; color: var(--gray-800); }
+  .ui-kitchen-chip-rating { font-size: 11px; color: var(--gray-500); margin-top: 2px; }
+
+  .ui-bottom-nav {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    display: flex; justify-content: space-around; padding: 10px 0 24px;
+    background: white; border-top: 1px solid var(--gray-100);
+  }
+  .ui-bottom-nav-item {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    font-size: 10px; color: var(--gray-400); font-weight: 600;
+  }
+  .ui-bottom-nav-item.active { color: var(--porter-blue); }
+  .ui-nav-icon {
+    width: 24px; height: 24px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
+  }
+
+  /* Primary button UI */
+  .ui-btn-primary {
+    background: var(--porter-accent); color: white; border: none;
+    padding: 14px 24px; border-radius: 12px; font-size: 15px; font-weight: 700;
+    width: 100%; cursor: pointer; text-align: center;
+    box-shadow: 0 4px 12px rgba(255,107,53,0.3);
+  }
+  .ui-btn-secondary {
+    background: white; color: var(--porter-blue); border: 2px solid var(--gray-200);
+    padding: 12px 24px; border-radius: 12px; font-size: 14px; font-weight: 600;
+    cursor: pointer; text-align: center;
+  }
+
+  /* Calendar UI */
+  .ui-calendar {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+    padding: 0 24px; margin-bottom: 16px;
+  }
+  .ui-cal-day {
+    text-align: center; padding: 8px 4px; border-radius: 10px;
+    font-size: 12px; font-weight: 600; color: var(--gray-500);
+    cursor: pointer; transition: all 0.2s;
+  }
+  .ui-cal-day .day-label { font-size: 10px; color: var(--gray-400); margin-bottom: 2px; }
+  .ui-cal-day .day-num { font-size: 16px; font-weight: 700; }
+  .ui-cal-day.active {
+    background: var(--porter-blue); color: white;
+  }
+  .ui-cal-day.active .day-label { color: rgba(255,255,255,0.7); }
+  .ui-cal-day.has-meal::after {
+    content: ''; display: block; width: 6px; height: 6px;
+    background: var(--porter-green); border-radius: 50%; margin: 4px auto 0;
+  }
+  .ui-cal-day.active.has-meal::after { background: white; }
+
+  /* Tracking card */
+  .ui-tracking-card {
+    margin: 0 24px 16px; padding: 16px; background: #F0F7FF;
+    border-radius: 14px; border: 1px solid #BFDBFE;
+  }
+  .ui-tracking-header {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
+  }
+  .ui-tracking-title { font-size: 14px; font-weight: 700; color: var(--porter-blue); }
+  .ui-tracking-eta { font-size: 24px; font-weight: 800; color: var(--porter-blue); }
+  .ui-tracking-steps {
+    display: flex; align-items: center; gap: 0; margin-top: 12px;
+  }
+  .ui-tracking-step {
+    display: flex; flex-direction: column; align-items: center; flex: 1;
+    position: relative;
+  }
+  .ui-tracking-dot {
+    width: 24px; height: 24px; border-radius: 50%; background: var(--porter-green);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: white; z-index: 1;
+  }
+  .ui-tracking-dot.pending { background: var(--gray-300); }
+  .ui-tracking-dot.current {
+    background: var(--porter-accent);
+    box-shadow: 0 0 0 4px rgba(255,107,53,0.2);
+  }
+  .ui-tracking-step-label {
+    font-size: 10px; color: var(--gray-500); margin-top: 6px; text-align: center; font-weight: 500;
+  }
+  .ui-tracking-line {
+    flex: 1; height: 3px; background: var(--porter-green);
+  }
+  .ui-tracking-line.pending { background: var(--gray-200); }
+
+  /* Rating stars */
+  .ui-stars { display: flex; gap: 4px; }
+  .ui-star { font-size: 20px; cursor: pointer; }
+
+  /* Tags */
+  .ui-tag {
+    display: inline-block; padding: 4px 12px; border-radius: 20px;
+    font-size: 12px; font-weight: 600; margin: 2px;
+  }
+  .ui-tag.veg { background: #DCFCE7; color: #166534; }
+  .ui-tag.spicy { background: #FEE2E2; color: #991B1B; }
+  .ui-tag.popular { background: #FEF3C7; color: #92400E; }
+
+  /* ============ KITCHEN DASHBOARD UI ============ */
+  .dashboard-frame {
+    max-width: 1200px; margin: 0 auto; background: white;
+    border-radius: 20px; overflow: hidden;
+    box-shadow: var(--shadow-xl); border: 1px solid var(--gray-200);
+  }
+  .dash-sidebar {
+    width: 240px; background: var(--porter-blue); color: white;
+    padding: 24px 0; position: absolute; left: 0; top: 0; bottom: 0;
+  }
+  .dash-layout { display: flex; min-height: 700px; position: relative; }
+  .dash-main { margin-left: 240px; flex: 1; padding: 24px; background: var(--gray-50); }
+
+  .dash-nav-item {
+    padding: 10px 24px; display: flex; align-items: center; gap: 12px;
+    font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.6);
+    cursor: pointer; transition: all 0.2s;
+  }
+  .dash-nav-item:hover { background: rgba(255,255,255,0.1); color: white; }
+  .dash-nav-item.active {
+    background: rgba(255,255,255,0.15); color: white; font-weight: 600;
+    border-left: 3px solid var(--porter-accent);
+  }
+  .dash-nav-icon { font-size: 18px; width: 24px; text-align: center; }
+
+  .dash-logo {
+    padding: 0 24px 24px; font-size: 18px; font-weight: 800;
+    border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .dash-logo-icon {
+    width: 32px; height: 32px; background: var(--porter-accent);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+
+  .stat-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px;
+  }
+  .stat-card {
+    background: white; border-radius: 14px; padding: 20px;
+    border: 1px solid var(--gray-100); box-shadow: var(--shadow-sm);
+  }
+  .stat-label { font-size: 12px; color: var(--gray-500); font-weight: 600; }
+  .stat-value { font-size: 28px; font-weight: 800; color: var(--gray-900); margin-top: 4px; }
+  .stat-change { font-size: 12px; font-weight: 600; margin-top: 4px; }
+  .stat-change.up { color: var(--porter-green); }
+  .stat-change.down { color: var(--porter-red); }
+
+  .order-table {
+    width: 100%; border-collapse: collapse; background: white;
+    border-radius: 14px; overflow: hidden; border: 1px solid var(--gray-100);
+  }
+  .order-table th {
+    text-align: left; padding: 12px 16px; font-size: 12px; font-weight: 700;
+    color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.5px;
+    background: var(--gray-50); border-bottom: 1px solid var(--gray-100);
+  }
+  .order-table td {
+    padding: 12px 16px; font-size: 14px; border-bottom: 1px solid var(--gray-50);
+  }
+  .status-pill {
+    display: inline-block; padding: 4px 12px; border-radius: 20px;
+    font-size: 12px; font-weight: 600;
+  }
+  .status-pill.preparing { background: var(--porter-yellow-light); color: #92400E; }
+  .status-pill.ready { background: var(--porter-green-light); color: #166534; }
+  .status-pill.picked { background: var(--porter-purple-light); color: #5B21B6; }
+  .status-pill.delivered { background: var(--gray-100); color: var(--gray-500); }
+
+  /* ============ OPS DASHBOARD ============ */
+  .ops-alert-card {
+    padding: 14px 18px; border-radius: 12px; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 14px;
+    border-left: 4px solid;
+  }
+  .ops-alert-card.critical { background: #FEF2F2; border-color: var(--porter-red); }
+  .ops-alert-card.warning { background: #FFFBEB; border-color: var(--porter-yellow); }
+  .ops-alert-card.info { background: #F0F9FF; border-color: #3B82F6; }
+  .ops-alert-icon { font-size: 20px; }
+  .ops-alert-text { flex: 1; }
+  .ops-alert-title { font-size: 13px; font-weight: 700; color: var(--gray-800); }
+  .ops-alert-desc { font-size: 12px; color: var(--gray-500); margin-top: 2px; }
+  .ops-alert-time { font-size: 11px; color: var(--gray-400); font-weight: 500; }
+
+  .heatmap-row {
+    display: flex; gap: 4px; margin-bottom: 4px;
+  }
+  .heatmap-cell {
+    width: 48px; height: 36px; border-radius: 6px; display: flex;
+    align-items: center; justify-content: center; font-size: 11px;
+    font-weight: 700; color: white;
+  }
+
+  /* ============ SCREEN LABELS ============ */
+  .screen-label {
+    text-align: center; padding: 16px; font-size: 15px; font-weight: 700;
+    color: var(--gray-700);
+  }
+  .screen-desc {
+    text-align: center; font-size: 13px; color: var(--gray-400);
+    max-width: 350px; margin: -8px auto 24px;
+  }
+
+  /* ============ ANNOTATIONS ============ */
+  .annotation-group { position: relative; margin: 40px 0; }
+  .annotation {
+    position: absolute; background: var(--porter-blue); color: white;
+    padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: 600;
+    white-space: nowrap; z-index: 5;
+  }
+  .annotation::before {
+    content: ''; position: absolute; width: 0; height: 0;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .nav-tabs { display: none; }
+    .wireframe-grid, .ui-grid { grid-template-columns: 1fr; }
+    .stat-grid { grid-template-columns: repeat(2, 1fr); }
+    .dash-sidebar { display: none; }
+    .dash-main { margin-left: 0; }
+    .flow-branch { flex-direction: column; }
+  }
+
+  /* Sub-nav for screens */
+  .sub-nav {
+    display: flex; gap: 8px; justify-content: center; margin-bottom: 32px; flex-wrap: wrap;
+  }
+  .sub-nav-btn {
+    padding: 8px 18px; border-radius: 8px; border: 1.5px solid var(--gray-200);
+    background: white; cursor: pointer; font-size: 13px; font-weight: 600;
+    color: var(--gray-500); transition: all 0.2s;
+  }
+  .sub-nav-btn:hover { border-color: var(--porter-accent); color: var(--porter-accent); }
+  .sub-nav-btn.active { background: var(--porter-accent); color: white; border-color: var(--porter-accent); }
+
+  .sub-section { display: none; }
+  .sub-section.active { display: block; }
+
+  /* Meal plan UI */
+  .meal-slot {
+    margin: 0 24px 12px; padding: 14px; background: white;
+    border-radius: 12px; border: 1px solid var(--gray-100);
+    display: flex; align-items: center; gap: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .meal-slot-img {
+    width: 56px; height: 56px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; flex-shrink: 0;
+  }
+  .meal-slot-info { flex: 1; }
+  .meal-slot-name { font-size: 14px; font-weight: 700; color: var(--gray-900); }
+  .meal-slot-detail { font-size: 12px; color: var(--gray-500); margin-top: 2px; }
+  .meal-slot-action {
+    padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 600;
+    border: 1.5px solid var(--gray-200); color: var(--gray-500); background: white;
+    cursor: pointer;
+  }
+
+  /* Onboarding UI */
+  .onboard-progress {
+    display: flex; align-items: center; padding: 16px 24px; gap: 0;
+  }
+  .onboard-step-dot {
+    width: 28px; height: 28px; border-radius: 50%; display: flex;
+    align-items: center; justify-content: center; font-size: 12px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .onboard-step-dot.done { background: var(--porter-green); color: white; }
+  .onboard-step-dot.current { background: var(--porter-blue); color: white; }
+  .onboard-step-dot.upcoming { background: var(--gray-200); color: var(--gray-400); }
+  .onboard-step-line { flex: 1; height: 3px; }
+  .onboard-step-line.done { background: var(--porter-green); }
+  .onboard-step-line.upcoming { background: var(--gray-200); }
+
+  .form-group { margin: 0 24px 16px; }
+  .form-label {
+    font-size: 13px; font-weight: 600; color: var(--gray-700); margin-bottom: 6px;
+    display: block;
+  }
+  .form-input {
+    width: 100%; padding: 12px 16px; border: 2px solid var(--gray-200);
+    border-radius: 10px; font-size: 14px; color: var(--gray-800);
+    font-family: 'Inter', sans-serif; transition: border-color 0.2s;
+  }
+  .form-input:focus { border-color: var(--porter-blue); outline: none; }
+  .form-input.filled { border-color: var(--porter-green); background: #F0FDF4; }
+
+  /* Chart placeholder */
+  .chart-placeholder {
+    background: white; border-radius: 14px; padding: 20px;
+    border: 1px solid var(--gray-100); box-shadow: var(--shadow-sm);
+    margin-bottom: 16px;
+  }
+  .chart-title { font-size: 14px; font-weight: 700; color: var(--gray-800); margin-bottom: 16px; }
+  .chart-bars { display: flex; align-items: flex-end; gap: 8px; height: 120px; padding-top: 10px; }
+  .chart-bar {
+    flex: 1; border-radius: 6px 6px 0 0; position: relative;
+    transition: all 0.3s;
+  }
+  .chart-bar:hover { opacity: 0.8; }
+  .chart-bar-label {
+    position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%);
+    font-size: 10px; color: var(--gray-400); font-weight: 600;
+  }
+
+  /* Ring chart */
+  .ring-chart {
+    width: 100px; height: 100px; border-radius: 50%; position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ring-chart-value {
+    font-size: 22px; font-weight: 800; color: var(--gray-900);
+  }
+  .ring-chart-label {
+    font-size: 10px; color: var(--gray-500); font-weight: 500;
+  }
+
+  /* Complaint card */
+  .complaint-card {
+    margin: 0 24px 12px; padding: 14px; border-radius: 12px;
+    border: 1px solid var(--gray-100); background: white;
+    box-shadow: var(--shadow-sm);
+  }
+  .complaint-header { display: flex; justify-content: space-between; align-items: center; }
+  .complaint-id { font-size: 12px; font-weight: 700; color: var(--porter-blue); }
+  .complaint-priority { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 6px; }
+  .complaint-priority.high { background: var(--porter-red-light); color: #DC2626; }
+  .complaint-priority.medium { background: var(--porter-yellow-light); color: #D97706; }
+  .complaint-priority.low { background: var(--gray-100); color: var(--gray-500); }
+  .complaint-body { font-size: 13px; color: var(--gray-700); margin: 8px 0; }
+  .complaint-meta { font-size: 11px; color: var(--gray-400); display: flex; gap: 16px; }
+</style>
+</head>
+<body>
+
+<!-- ============ TOP NAVIGATION ============ -->
+<nav class="top-nav">
+  <div class="nav-brand">
+    <div class="logo">P</div>
+    Porter Cloud Kitchen
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showSection('flows')">User Flows</button>
+    <button class="nav-tab" onclick="showSection('wireframes')">Wireframes</button>
+    <button class="nav-tab" onclick="showSection('ui-consumer')">UI — Consumer</button>
+    <button class="nav-tab" onclick="showSection('ui-kitchen')">UI — Kitchen</button>
+    <button class="nav-tab" onclick="showSection('ui-ops')">UI — Operations</button>
+  </div>
+</nav>
+
+<main class="main">
+
+<!-- ================================================ -->
+<!-- ============ SECTION 1: USER FLOWS ============= -->
+<!-- ================================================ -->
+<section id="flows" class="section active">
+  <div class="section-header">
+    <div class="badge" style="background:#EFF6FF;color:#1D4ED8;">DELIVERABLE 1</div>
+    <h1>User Flows</h1>
+    <p>End-to-end interaction sequences for all stakeholder journeys across the Porter Cloud Kitchen ecosystem</p>
+  </div>
+
+  <div class="flow-container">
+    <div class="flow-selector">
+      <button class="flow-btn active" onclick="showFlow('flow-subscribe')">Meal Subscription</button>
+      <button class="flow-btn" onclick="showFlow('flow-onboard')">Kitchen Onboarding</button>
+      <button class="flow-btn" onclick="showFlow('flow-delivery')">Delivery Cycle</button>
+      <button class="flow-btn" onclick="showFlow('flow-complaint')">Complaint Resolution</button>
+      <button class="flow-btn" onclick="showFlow('flow-corporate')">Corporate Meal Plan</button>
+    </div>
+
+    <!-- FLOW 1: Meal Subscription -->
+    <div id="flow-subscribe" class="flow-diagram active">
+      <div style="text-align:center;margin-bottom:24px;">
+        <h2 style="font-size:20px;font-weight:800;color:var(--gray-900);">Customer Meal Subscription Flow</h2>
+        <p style="font-size:14px;color:var(--gray-500);">From discovery to first delivery — the complete subscriber journey</p>
+      </div>
+      <div class="flow-visual">
+        <div class="flow-node start">Customer Opens App / Clicks Referral Link</div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node process">Browse Meal Plans & Kitchens<div class="flow-subtitle">Filter by cuisine, diet, budget, zone</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node action">Taste Profile Onboarding (3 Questions)<div class="flow-subtitle">Spice level | Diet preference | Meal vibe</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node system">System Generates Personalized Weekly Plan<div class="flow-subtitle">AI matches kitchens + meals to taste profile</div></div>
+        <div class="flow-arrow"></div>
+
+        <div style="padding:20px 0;">
+          <div style="text-align:center;margin-bottom:8px;font-size:12px;font-weight:700;color:var(--gray-400);">CUSTOMER CHOICE</div>
+          <div class="flow-branch">
+            <div class="flow-branch-arm">
+              <div class="flow-branch-label">Accept Plan</div>
+              <div class="flow-node process" style="min-width:180px;">Proceed to Checkout</div>
+            </div>
+            <div class="flow-branch-arm">
+              <div class="flow-branch-label">Customize</div>
+              <div class="flow-node process" style="min-width:180px;">Swap Meals / Kitchens<div class="flow-subtitle">Weekly calendar editor</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-arrow"></div>
+        <div class="flow-node process">Select Plan Duration<div class="flow-subtitle">Weekly (INR 1,499) | Monthly (INR 4,999) | Custom</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node action">Add Delivery Address + Time Slot<div class="flow-subtitle">Auto-detect | Manual entry | Multiple addresses</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node process">Payment Setup<div class="flow-subtitle">UPI Auto-pay | Card | Wallet | Corporate voucher</div></div>
+        <div class="flow-arrow"></div>
+
+        <div style="padding:20px 0;">
+          <div style="text-align:center;margin-bottom:8px;font-size:12px;font-weight:700;color:var(--gray-400);">PAYMENT RESULT</div>
+          <div class="flow-branch">
+            <div class="flow-branch-arm">
+              <div class="flow-branch-label" style="background:#DCFCE7;">Success</div>
+              <div class="flow-node success" style="min-width:180px;">Subscription Activated!</div>
+            </div>
+            <div class="flow-branch-arm">
+              <div class="flow-branch-label" style="background:#FEE2E2;">Failed</div>
+              <div class="flow-node error" style="min-width:180px;">Retry / Try Another Method</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-arrow"></div>
+        <div class="flow-node system">System: Notify Kitchen + Assign Routes<div class="flow-subtitle">Kitchen gets prep schedule | Rider gets route</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node process">Customer Gets Confirmation<div class="flow-subtitle">Push + WhatsApp: "Your first meal arrives tomorrow!"</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node success">First Meal Delivered + Rating Prompt</div>
+      </div>
+    </div>
+
+    <!-- FLOW 2: Kitchen Onboarding -->
+    <div id="flow-onboard" class="flow-diagram">
+      <div style="text-align:center;margin-bottom:24px;">
+        <h2 style="font-size:20px;font-weight:800;color:var(--gray-900);">Kitchen Onboarding Flow</h2>
+        <p style="font-size:14px;color:var(--gray-500);">From application to first order — 48-hour go-live target</p>
+      </div>
+      <div class="flow-visual">
+        <div class="flow-node start">Kitchen Owner Applies (Web/App/Sales)</div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node process">Basic Info Collection (15 min)<div class="flow-subtitle">Name, phone, FSSAI, address, cuisine type</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node system">Auto-Verification<div class="flow-subtitle">OTP + FSSAI API validation + Zone demand check</div></div>
+        <div class="flow-arrow"></div>
+
+        <div style="padding:20px 0;">
+          <div style="text-align:center;margin-bottom:8px;font-size:12px;font-weight:700;color:var(--gray-400);">VERIFICATION RESULT</div>
+          <div class="flow-branch">
+            <div class="flow-branch-arm">
+              <div class="flow-branch-label" style="background:#DCFCE7;">Approved</div>
+              <div class="flow-node action" style="min-width:200px;">Menu Setup (AI-Assisted)<div class="flow-subtitle">Upload menu → Auto-extract → Price benchmark</div></div>
+            </div>
+            <div class="flow-branch-arm">
+              <div class="flow-branch-label" style="background:#FEF3C7;">FSSAI Issue</div>
+              <div class="flow-node error" style="min-width:200px;">Guide to FSSAI Registration<div class="flow-subtitle">Link + timeline + follow-up in 7 days</div></div>
+            </div>
+            <div class="flow-branch-arm">
+              <div class="flow-branch-label" style="background:#FEE2E2;">No Demand</div>
+              <div class="flow-node error" style="min-width:200px;">Waitlisted<div class="flow-subtitle">Notify when zone demand grows</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-arrow"></div>
+        <div class="flow-node process">Capacity Declaration<div class="flow-subtitle">Max meals/slot | Lead times | Operating days</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node action">Bank & Payout Setup<div class="flow-subtitle">Account details | Payout frequency | Tax info</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node system">System: Zone Demand Match<div class="flow-subtitle">"Your zone has 340 unfulfilled lunch subs"</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node process" style="border-color:var(--porter-yellow);">Sandbox Mode (7 days)<div class="flow-subtitle">20 rated orders | Enhanced feedback | Quality baseline</div></div>
+        <div class="flow-arrow"></div>
+
+        <div style="padding:20px 0;">
+          <div style="text-align:center;margin-bottom:8px;font-size:12px;font-weight:700;color:var(--gray-400);">QUALITY CHECK</div>
+          <div class="flow-branch">
+            <div class="flow-branch-arm">
+              <div class="flow-branch-label" style="background:#DCFCE7;">Score > 4.2</div>
+              <div class="flow-node success" style="min-width:180px;">Premium Listing<div class="flow-subtitle">Fast-tracked, featured</div></div>
+            </div>
+            <div class="flow-branch-arm">
+              <div class="flow-branch-label" style="background:#FEF3C7;">Score 3.5-4.2</div>
+              <div class="flow-node process" style="min-width:180px;">Standard Listing<div class="flow-subtitle">Regular activation</div></div>
+            </div>
+            <div class="flow-branch-arm">
+              <div class="flow-branch-label" style="background:#FEE2E2;">Score < 3.5</div>
+              <div class="flow-node error" style="min-width:180px;">Mentorship Program<div class="flow-subtitle">Improvement plan + retry</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FLOW 3: Daily Delivery Cycle -->
+    <div id="flow-delivery" class="flow-diagram">
+      <div style="text-align:center;margin-bottom:24px;">
+        <h2 style="font-size:20px;font-weight:800;color:var(--gray-900);">Daily Delivery Cycle Flow</h2>
+        <p style="font-size:14px;color:var(--gray-500);">System-orchestrated flow from route generation to delivery confirmation</p>
+      </div>
+      <div class="flow-visual">
+        <div class="flow-node start">5:00 AM — Route Engine Activates (Lunch Slot)</div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node system">Pull Confirmed Subscriptions<div class="flow-subtitle">Check skips, swaps, new subscribers, cancellations</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node system">Cluster Deliveries by Zone<div class="flow-subtitle">K-means on lat/long | Assign kitchens to clusters</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node system">Optimize Routes (TSP Solver)<div class="flow-subtitle">Sequence drops | Match rider capacity | Factor traffic</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node action">Send Prep Schedules to Kitchens<div class="flow-subtitle">"Prepare 45 meals by 11:15 AM — batch details attached"</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node action">Send Routes to Riders<div class="flow-subtitle">"8 deliveries, 3 kitchens, est. 2.5 hrs, INR 420 earnings"</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node process">Kitchen Prepares + Marks "Ready"<div class="flow-subtitle">System monitors: alert if not ready by deadline - 15 min</div></div>
+        <div class="flow-arrow"></div>
+
+        <div style="padding:20px 0;">
+          <div style="text-align:center;margin-bottom:8px;font-size:12px;font-weight:700;color:var(--gray-400);">KITCHEN STATUS</div>
+          <div class="flow-branch">
+            <div class="flow-branch-arm">
+              <div class="flow-branch-label" style="background:#DCFCE7;">Ready On Time</div>
+              <div class="flow-node action" style="min-width:180px;">Rider Dispatched<div class="flow-subtitle">Arrives when food ready</div></div>
+            </div>
+            <div class="flow-branch-arm">
+              <div class="flow-branch-label" style="background:#FEE2E2;">Delayed > 15 min</div>
+              <div class="flow-node system" style="min-width:180px;">Backup Kitchen Activated<div class="flow-subtitle">Orders reassigned + customer notified</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-arrow"></div>
+        <div class="flow-node process">Rider Picks Up + Starts Route<div class="flow-subtitle">Live GPS tracking starts | Customer sees ETA</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node action">Customer Gets Push: "Your meal is 10 min away"</div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node process">Delivery Attempt<div class="flow-subtitle">Delivered | Customer unavailable → 5 min wait → safe spot</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node system">Photo Proof + Delivery Confirmed</div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node action">Rating Prompt (30 min after delivery)<div class="flow-subtitle">Quick: thumbs up/down | Detailed: 5-star + tags</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node success">Data Fed to Quality Engine + Route Optimizer</div>
+      </div>
+    </div>
+
+    <!-- FLOW 4: Complaint Resolution -->
+    <div id="flow-complaint" class="flow-diagram">
+      <div style="text-align:center;margin-bottom:24px;">
+        <h2 style="font-size:20px;font-weight:800;color:var(--gray-900);">Complaint Resolution Flow</h2>
+        <p style="font-size:14px;color:var(--gray-500);">Automated triage → resolution → improvement loop</p>
+      </div>
+      <div class="flow-visual">
+        <div class="flow-node start">Customer Reports Issue<div class="flow-subtitle">In-app button | Chat | Post-delivery rating</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node system">NLP Auto-Categorization<div class="flow-subtitle">Delivery | Quality | Order | Billing | Other</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node system">Severity Assessment Engine<div class="flow-subtitle">Cross-reference: order history, kitchen score, complaint pattern</div></div>
+        <div class="flow-arrow"></div>
+
+        <div style="padding:20px 0;">
+          <div style="text-align:center;margin-bottom:8px;font-size:12px;font-weight:700;color:var(--gray-400);">SEVERITY LEVEL</div>
+          <div class="flow-branch">
+            <div class="flow-branch-arm">
+              <div class="flow-branch-label" style="background:#FEE2E2;">CRITICAL</div>
+              <div class="flow-node error" style="min-width:200px;">Hygiene / Health Issue<div class="flow-subtitle">Kitchen paused immediately</div></div>
+              <div class="flow-arrow"></div>
+              <div class="flow-node action" style="min-width:200px;">Full Refund + Ops Alert<div class="flow-subtitle">L3 escalation auto-triggered</div></div>
+            </div>
+            <div class="flow-branch-arm">
+              <div class="flow-branch-label" style="background:#FEF3C7;">HIGH</div>
+              <div class="flow-node process" style="min-width:200px;">Wrong / Very Late Order<div class="flow-subtitle">Auto-refund + credit</div></div>
+              <div class="flow-arrow"></div>
+              <div class="flow-node system" style="min-width:200px;">Kitchen Notified + Flagged<div class="flow-subtitle">Pattern check triggered</div></div>
+            </div>
+            <div class="flow-branch-arm">
+              <div class="flow-branch-label" style="background:#EFF6FF;">MEDIUM</div>
+              <div class="flow-node process" style="min-width:200px;">Taste / Quantity Issue<div class="flow-subtitle">Credit applied</div></div>
+              <div class="flow-arrow"></div>
+              <div class="flow-node system" style="min-width:200px;">Kitchen Feedback Sent<div class="flow-subtitle">Aggregated weekly report</div></div>
+            </div>
+            <div class="flow-branch-arm">
+              <div class="flow-branch-label" style="background:#F3F4F6;">LOW</div>
+              <div class="flow-node process" style="min-width:200px;">Minor Feedback<div class="flow-subtitle">Thank you + logged</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-arrow"></div>
+        <div class="flow-node system">Pattern Detection Engine<div class="flow-subtitle">"3 late-packaging complaints from Kitchen #47 this week"</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node action">Auto-Generate Improvement Action<div class="flow-subtitle">Kitchen alert | Capacity cap | Ops review trigger</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node success">Customer Satisfaction Survey (24hr later)<div class="flow-subtitle">Close loop: Was the resolution satisfactory?</div></div>
+      </div>
+    </div>
+
+    <!-- FLOW 5: Corporate Meal Plan -->
+    <div id="flow-corporate" class="flow-diagram">
+      <div style="text-align:center;margin-bottom:24px;">
+        <h2 style="font-size:20px;font-weight:800;color:var(--gray-900);">Corporate Meal Plan Flow</h2>
+        <p style="font-size:14px;color:var(--gray-500);">Enterprise sales → employee onboarding → daily operations</p>
+      </div>
+      <div class="flow-visual">
+        <div class="flow-node start">Corporate Admin Requests Demo / Inbound Lead</div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node process">Enterprise Sales Call<div class="flow-subtitle">Headcount, budget, dietary needs, office locations</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node action">Custom Proposal Generated<div class="flow-subtitle">Kitchen curation | Per-head pricing | SLA terms</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node process">Contract Signed + Portal Setup<div class="flow-subtitle">Admin portal created | Bulk invite link generated</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node action">Employees Onboarded via Invite Link<div class="flow-subtitle">Taste profile | Dietary restrictions | Desk/floor location</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node system">System Aggregates Preferences<div class="flow-subtitle">Auto-generate daily menu mix | Optimize kitchen allocation</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node process">Admin Reviews Weekly Menu<div class="flow-subtitle">Approve / Adjust / Set budget caps per employee</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node action">Daily: Employees Confirm / Customize Lunch<div class="flow-subtitle">Cutoff: 9 AM | Default: auto-assigned if no action</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node system">Batch Order to Kitchens + Route Optimize<div class="flow-subtitle">Single office = single route stop with 50-200 meals</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node process">Bulk Delivery to Office<div class="flow-subtitle">Labeled per employee | Handed to reception/pantry</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node action">Employee Rates Meal | Admin Sees Dashboard<div class="flow-subtitle">Satisfaction scores | Spend tracking | Headcount trends</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node success">Monthly Invoice + Satisfaction Report to Admin</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================================================ -->
+<!-- ============ SECTION 2: WIREFRAMES ============= -->
+<!-- ================================================ -->
+<section id="wireframes" class="section">
+  <div class="section-header">
+    <div class="badge" style="background:#F3F4F6;color:var(--gray-600);">DELIVERABLE 2</div>
+    <h1>Wireframes</h1>
+    <p>Low-fidelity structural layouts — content hierarchy, information architecture, interaction zones</p>
+  </div>
+
+  <div class="wireframe-grid">
+
+    <!-- WF 1: Home / Today's Meal -->
+    <div class="wireframe-card">
+      <div class="wireframe-card-header">
+        <h3>Consumer — Home Screen</h3>
+        <span class="tag" style="background:#EFF6FF;color:#1D4ED8;">Mobile App</span>
+      </div>
+      <div class="phone-frame">
+        <div class="status-bar">9:41 AM</div>
+        <div class="content" style="padding-bottom:60px;">
+          <div class="wf-header">
+            <div>
+              <div style="font-size:11px;color:var(--gray-400);">Good morning</div>
+              <div class="wf-title">Priya</div>
+            </div>
+            <div class="wf-circle">P</div>
+          </div>
+
+          <div class="wf-block">
+            <div class="wf-block-label">Today's Meal — Lunch</div>
+            <div class="wf-img-placeholder">🍱</div>
+            <div class="wf-line short"></div>
+            <div class="wf-line tiny"></div>
+            <div style="display:flex;gap:8px;margin-top:10px;">
+              <div class="wf-tag">12:30 PM</div>
+              <div class="wf-tag">★ 4.5</div>
+              <div class="wf-tag">Veg</div>
+            </div>
+            <div class="wf-button primary">Track Delivery</div>
+          </div>
+
+          <div class="wf-block">
+            <div class="wf-block-label">Quick Actions</div>
+            <div class="wf-grid-2">
+              <div class="wf-button">Skip Tomorrow</div>
+              <div class="wf-button">Swap Meal</div>
+              <div class="wf-button">Rate Last Meal</div>
+              <div class="wf-button">View Plan</div>
+            </div>
+          </div>
+
+          <div class="wf-block">
+            <div class="wf-block-label">Upcoming This Week</div>
+            <div class="wf-card">
+              <div class="wf-row">
+                <div class="wf-circle" style="width:32px;height:32px;font-size:10px;">TUE</div>
+                <div style="flex:1;">
+                  <div class="wf-line short"></div>
+                  <div class="wf-line tiny"></div>
+                </div>
+              </div>
+            </div>
+            <div class="wf-card">
+              <div class="wf-row">
+                <div class="wf-circle" style="width:32px;height:32px;font-size:10px;">WED</div>
+                <div style="flex:1;">
+                  <div class="wf-line short"></div>
+                  <div class="wf-line tiny"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wf-nav-bar">
+            <div class="wf-nav-item"><div class="wf-nav-icon active"></div><div class="wf-nav-text">Home</div></div>
+            <div class="wf-nav-item"><div class="wf-nav-icon"></div><div class="wf-nav-text">Plan</div></div>
+            <div class="wf-nav-item"><div class="wf-nav-icon"></div><div class="wf-nav-text">Explore</div></div>
+            <div class="wf-nav-item"><div class="wf-nav-icon"></div><div class="wf-nav-text">Support</div></div>
+            <div class="wf-nav-item"><div class="wf-nav-icon"></div><div class="wf-nav-text">Profile</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WF 2: Subscription Onboarding -->
+    <div class="wireframe-card">
+      <div class="wireframe-card-header">
+        <h3>Consumer — Taste Profile Setup</h3>
+        <span class="tag" style="background:#DCFCE7;color:#166534;">Onboarding</span>
+      </div>
+      <div class="phone-frame">
+        <div class="status-bar">9:41 AM</div>
+        <div class="content" style="padding-bottom:60px;">
+          <div class="wf-header">
+            <div class="wf-title" style="font-size:14px;">Step 1 of 3</div>
+            <div style="font-size:12px;color:var(--gray-400);">Skip</div>
+          </div>
+
+          <div style="padding:0 16px;">
+            <div style="display:flex;gap:4px;margin-bottom:20px;">
+              <div style="flex:1;height:4px;background:var(--porter-blue);border-radius:2px;"></div>
+              <div style="flex:1;height:4px;background:var(--gray-200);border-radius:2px;"></div>
+              <div style="flex:1;height:4px;background:var(--gray-200);border-radius:2px;"></div>
+            </div>
+          </div>
+
+          <div class="wf-block" style="border:none;text-align:center;padding:20px 16px;">
+            <div style="font-size:36px;margin-bottom:12px;">🌶️</div>
+            <div style="font-size:18px;font-weight:700;color:var(--gray-700);margin-bottom:4px;">How do you like your spice?</div>
+            <div style="font-size:13px;color:var(--gray-400);">This helps us match you with the right kitchens</div>
+          </div>
+
+          <div style="padding:0 16px;">
+            <div class="wf-card" style="text-align:center;padding:16px;cursor:pointer;">
+              <div style="font-size:20px;">😌</div>
+              <div class="wf-line" style="width:40%;margin:6px auto;"></div>
+              <div style="font-size:11px;color:var(--gray-400);">Mild</div>
+            </div>
+            <div class="wf-card" style="text-align:center;padding:16px;border-color:var(--porter-blue);background:#F0F7FF;">
+              <div style="font-size:20px;">😋</div>
+              <div class="wf-line" style="width:50%;margin:6px auto;"></div>
+              <div style="font-size:11px;color:var(--gray-400);">Medium</div>
+            </div>
+            <div class="wf-card" style="text-align:center;padding:16px;">
+              <div style="font-size:20px;">🔥</div>
+              <div class="wf-line" style="width:40%;margin:6px auto;"></div>
+              <div style="font-size:11px;color:var(--gray-400);">Spicy</div>
+            </div>
+            <div class="wf-card" style="text-align:center;padding:16px;">
+              <div style="font-size:20px;">🎲</div>
+              <div class="wf-line" style="width:50%;margin:6px auto;"></div>
+              <div style="font-size:11px;color:var(--gray-400);">Surprise me</div>
+            </div>
+          </div>
+
+          <div style="padding:16px;">
+            <div class="wf-button primary">Next</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WF 3: Weekly Meal Calendar -->
+    <div class="wireframe-card">
+      <div class="wireframe-card-header">
+        <h3>Consumer — Weekly Plan View</h3>
+        <span class="tag" style="background:#EDE9FE;color:#5B21B6;">Core Feature</span>
+      </div>
+      <div class="phone-frame">
+        <div class="status-bar">9:41 AM</div>
+        <div class="content" style="padding-bottom:60px;">
+          <div class="wf-header">
+            <div class="wf-title">My Meal Plan</div>
+            <div style="font-size:12px;color:var(--gray-400);">Edit</div>
+          </div>
+
+          <div style="padding:0 16px;margin-bottom:12px;">
+            <div style="display:flex;justify-content:space-around;">
+              <div style="text-align:center;padding:8px;border-radius:8px;background:var(--gray-100);min-width:38px;">
+                <div style="font-size:10px;color:var(--gray-400);">Mon</div>
+                <div style="font-size:14px;font-weight:700;color:var(--gray-600);">9</div>
+              </div>
+              <div style="text-align:center;padding:8px;border-radius:8px;background:var(--porter-blue);min-width:38px;">
+                <div style="font-size:10px;color:rgba(255,255,255,0.7);">Tue</div>
+                <div style="font-size:14px;font-weight:700;color:white;">10</div>
+              </div>
+              <div style="text-align:center;padding:8px;border-radius:8px;min-width:38px;">
+                <div style="font-size:10px;color:var(--gray-400);">Wed</div>
+                <div style="font-size:14px;font-weight:700;color:var(--gray-600);">11</div>
+              </div>
+              <div style="text-align:center;padding:8px;border-radius:8px;min-width:38px;">
+                <div style="font-size:10px;color:var(--gray-400);">Thu</div>
+                <div style="font-size:14px;font-weight:700;color:var(--gray-600);">12</div>
+              </div>
+              <div style="text-align:center;padding:8px;border-radius:8px;min-width:38px;">
+                <div style="font-size:10px;color:var(--gray-400);">Fri</div>
+                <div style="font-size:14px;font-weight:700;color:var(--gray-600);">13</div>
+              </div>
+              <div style="text-align:center;padding:8px;border-radius:8px;background:var(--gray-100);min-width:38px;opacity:0.5;">
+                <div style="font-size:10px;color:var(--gray-400);">Sat</div>
+                <div style="font-size:14px;font-weight:700;color:var(--gray-600);">14</div>
+                <div style="font-size:8px;color:var(--gray-400);">Skip</div>
+              </div>
+              <div style="text-align:center;padding:8px;border-radius:8px;min-width:38px;opacity:0.5;">
+                <div style="font-size:10px;color:var(--gray-400);">Sun</div>
+                <div style="font-size:14px;font-weight:700;color:var(--gray-600);">15</div>
+                <div style="font-size:8px;color:var(--gray-400);">Skip</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="padding:0 16px 4px;font-size:13px;font-weight:700;color:var(--gray-600);">Tuesday, June 10</div>
+
+          <div class="wf-block" style="border-style:solid;border-color:var(--gray-200);">
+            <div class="wf-block-label">Lunch — 12:30 PM</div>
+            <div class="wf-row">
+              <div class="wf-circle" style="font-size:20px;">🍛</div>
+              <div style="flex:1;">
+                <div class="wf-line short"></div>
+                <div class="wf-line tiny"></div>
+              </div>
+              <div class="wf-tag" style="font-size:9px;">Swap</div>
+            </div>
+          </div>
+
+          <div class="wf-block" style="border-style:solid;border-color:var(--gray-200);">
+            <div class="wf-block-label">Dinner — 8:00 PM</div>
+            <div class="wf-row">
+              <div class="wf-circle" style="font-size:20px;">🥗</div>
+              <div style="flex:1;">
+                <div class="wf-line short"></div>
+                <div class="wf-line tiny"></div>
+              </div>
+              <div class="wf-tag" style="font-size:9px;">Swap</div>
+            </div>
+          </div>
+
+          <div style="padding:0 16px;margin-top:12px;">
+            <div class="wf-block-label">Plan Summary</div>
+            <div class="wf-card">
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--gray-500);margin:4px 0;">
+                <span>Meals this week</span><span style="font-weight:700;color:var(--gray-700);">10</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--gray-500);margin:4px 0;">
+                <span>Skipped</span><span style="font-weight:700;color:var(--gray-700);">2</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--gray-500);margin:4px 0;">
+                <span>Credits available</span><span style="font-weight:700;color:var(--porter-green);">INR 120</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="wf-nav-bar">
+            <div class="wf-nav-item"><div class="wf-nav-icon"></div><div class="wf-nav-text">Home</div></div>
+            <div class="wf-nav-item"><div class="wf-nav-icon active"></div><div class="wf-nav-text">Plan</div></div>
+            <div class="wf-nav-item"><div class="wf-nav-icon"></div><div class="wf-nav-text">Explore</div></div>
+            <div class="wf-nav-item"><div class="wf-nav-icon"></div><div class="wf-nav-text">Support</div></div>
+            <div class="wf-nav-item"><div class="wf-nav-icon"></div><div class="wf-nav-text">Profile</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WF 4: Kitchen Dashboard -->
+    <div class="wireframe-card">
+      <div class="wireframe-card-header">
+        <h3>Kitchen — Order Management</h3>
+        <span class="tag" style="background:#FEF3C7;color:#92400E;">Dashboard</span>
+      </div>
+      <div class="phone-frame" style="width:100%;max-width:500px;border-radius:16px;">
+        <div class="status-bar">Kitchen Portal</div>
+        <div class="content" style="min-height:480px;padding:16px;">
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <div>
+              <div style="font-size:12px;color:var(--gray-400);">Today, June 9</div>
+              <div style="font-size:18px;font-weight:700;color:var(--gray-700);">Rajesh's Kitchen</div>
+            </div>
+            <div class="wf-circle">R</div>
+          </div>
+
+          <div class="wf-grid-2" style="margin-bottom:16px;">
+            <div class="wf-card" style="text-align:center;">
+              <div style="font-size:10px;color:var(--gray-400);font-weight:600;">PENDING</div>
+              <div style="font-size:24px;font-weight:800;color:var(--porter-yellow);">23</div>
+            </div>
+            <div class="wf-card" style="text-align:center;">
+              <div style="font-size:10px;color:var(--gray-400);font-weight:600;">COMPLETED</div>
+              <div style="font-size:24px;font-weight:800;color:var(--porter-green);">67</div>
+            </div>
+            <div class="wf-card" style="text-align:center;">
+              <div style="font-size:10px;color:var(--gray-400);font-weight:600;">REVENUE</div>
+              <div style="font-size:24px;font-weight:800;color:var(--gray-700);">₹12.4K</div>
+            </div>
+            <div class="wf-card" style="text-align:center;">
+              <div style="font-size:10px;color:var(--gray-400);font-weight:600;">RATING</div>
+              <div style="font-size:24px;font-weight:800;color:var(--gray-700);">4.3★</div>
+            </div>
+          </div>
+
+          <div class="wf-block-label">Next Batch — Lunch (11:15 AM pickup)</div>
+
+          <div class="wf-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div class="wf-line" style="width:120px;"></div>
+                <div class="wf-line tiny" style="width:80px;margin-top:4px;"></div>
+              </div>
+              <div style="font-size:11px;padding:4px 10px;border-radius:6px;background:var(--porter-yellow-light);color:#92400E;font-weight:600;">×8</div>
+            </div>
+          </div>
+          <div class="wf-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div class="wf-line" style="width:100px;"></div>
+                <div class="wf-line tiny" style="width:70px;margin-top:4px;"></div>
+              </div>
+              <div style="font-size:11px;padding:4px 10px;border-radius:6px;background:var(--porter-yellow-light);color:#92400E;font-weight:600;">×12</div>
+            </div>
+          </div>
+          <div class="wf-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div class="wf-line" style="width:110px;"></div>
+                <div class="wf-line tiny" style="width:60px;margin-top:4px;"></div>
+              </div>
+              <div style="font-size:11px;padding:4px 10px;border-radius:6px;background:var(--porter-yellow-light);color:#92400E;font-weight:600;">×3</div>
+            </div>
+          </div>
+
+          <div style="margin-top:16px;">
+            <div class="wf-button primary">Mark Batch as Ready</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WF 5: Delivery Tracking -->
+    <div class="wireframe-card">
+      <div class="wireframe-card-header">
+        <h3>Consumer — Live Tracking</h3>
+        <span class="tag" style="background:#DCFCE7;color:#166534;">Delivery</span>
+      </div>
+      <div class="phone-frame">
+        <div class="status-bar">9:41 AM</div>
+        <div class="content" style="padding-bottom:60px;">
+          <div class="wf-header">
+            <div class="wf-title" style="font-size:14px;">Tracking Delivery</div>
+            <div style="font-size:12px;color:var(--gray-400);">Help</div>
+          </div>
+
+          <div class="wf-block" style="background:var(--gray-200);height:200px;border:none;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--gray-400);">
+            [MAP VIEW]<br>Rider location + route overlay
+          </div>
+
+          <div class="wf-block" style="border:2px solid var(--porter-green);background:#F0FDF4;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-size:11px;color:var(--porter-green);font-weight:700;">ON THE WAY</div>
+                <div style="font-size:20px;font-weight:800;color:var(--gray-700);">12 min</div>
+              </div>
+              <div class="wf-circle" style="background:var(--porter-green);color:white;font-size:16px;">🛵</div>
+            </div>
+            <div class="wf-divider"></div>
+            <div style="display:flex;gap:0;align-items:center;">
+              <div style="width:16px;height:16px;border-radius:50%;background:var(--porter-green);flex-shrink:0;"></div>
+              <div style="flex:1;height:3px;background:var(--porter-green);"></div>
+              <div style="width:16px;height:16px;border-radius:50%;background:var(--porter-green);flex-shrink:0;"></div>
+              <div style="flex:1;height:3px;background:var(--porter-green);"></div>
+              <div style="width:20px;height:20px;border-radius:50%;background:var(--porter-accent);flex-shrink:0;border:3px solid #FFD4C0;"></div>
+              <div style="flex:1;height:3px;background:var(--gray-200);"></div>
+              <div style="width:16px;height:16px;border-radius:50%;background:var(--gray-200);flex-shrink:0;"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--gray-400);margin-top:4px;">
+              <span>Ordered</span><span>Preparing</span><span>On way</span><span>Delivered</span>
+            </div>
+          </div>
+
+          <div class="wf-block" style="border-style:solid;">
+            <div class="wf-row">
+              <div class="wf-circle" style="font-size:18px;">🍛</div>
+              <div style="flex:1;">
+                <div class="wf-line short"></div>
+                <div class="wf-line tiny"></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="padding:0 16px;">
+            <div class="wf-row" style="gap:8px;">
+              <div class="wf-button" style="flex:1;">Call Rider</div>
+              <div class="wf-button" style="flex:1;">Report Issue</div>
+            </div>
+          </div>
+
+          <div class="wf-nav-bar">
+            <div class="wf-nav-item"><div class="wf-nav-icon active"></div><div class="wf-nav-text">Home</div></div>
+            <div class="wf-nav-item"><div class="wf-nav-icon"></div><div class="wf-nav-text">Plan</div></div>
+            <div class="wf-nav-item"><div class="wf-nav-icon"></div><div class="wf-nav-text">Explore</div></div>
+            <div class="wf-nav-item"><div class="wf-nav-icon"></div><div class="wf-nav-text">Support</div></div>
+            <div class="wf-nav-item"><div class="wf-nav-icon"></div><div class="wf-nav-text">Profile</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WF 6: Complaint Screen -->
+    <div class="wireframe-card">
+      <div class="wireframe-card-header">
+        <h3>Consumer — Report Issue</h3>
+        <span class="tag" style="background:#FEE2E2;color:#991B1B;">Support</span>
+      </div>
+      <div class="phone-frame">
+        <div class="status-bar">9:41 AM</div>
+        <div class="content" style="padding-bottom:60px;">
+          <div class="wf-header">
+            <div style="font-size:14px;color:var(--gray-400);">←</div>
+            <div class="wf-title" style="font-size:14px;">Report Issue</div>
+            <div></div>
+          </div>
+
+          <div class="wf-block" style="border:none;padding:12px 16px;">
+            <div class="wf-block-label">What went wrong?</div>
+            <div class="wf-card" style="cursor:pointer;padding:14px;">
+              <div class="wf-row">
+                <span style="font-size:18px;">🕐</span>
+                <div style="flex:1;">
+                  <div style="font-size:13px;font-weight:600;color:var(--gray-700);">Late delivery</div>
+                  <div style="font-size:11px;color:var(--gray-400);">Arrived after promised window</div>
+                </div>
+                <span style="color:var(--gray-300);">→</span>
+              </div>
+            </div>
+            <div class="wf-card" style="cursor:pointer;padding:14px;border-color:var(--porter-blue);background:#F0F7FF;">
+              <div class="wf-row">
+                <span style="font-size:18px;">😕</span>
+                <div style="flex:1;">
+                  <div style="font-size:13px;font-weight:600;color:var(--gray-700);">Quality issue</div>
+                  <div style="font-size:11px;color:var(--gray-400);">Taste, freshness, or quantity</div>
+                </div>
+                <span style="color:var(--porter-blue);">→</span>
+              </div>
+            </div>
+            <div class="wf-card" style="cursor:pointer;padding:14px;">
+              <div class="wf-row">
+                <span style="font-size:18px;">❌</span>
+                <div style="flex:1;">
+                  <div style="font-size:13px;font-weight:600;color:var(--gray-700);">Wrong order</div>
+                  <div style="font-size:11px;color:var(--gray-400);">Received different meal</div>
+                </div>
+                <span style="color:var(--gray-300);">→</span>
+              </div>
+            </div>
+            <div class="wf-card" style="cursor:pointer;padding:14px;">
+              <div class="wf-row">
+                <span style="font-size:18px;">🧾</span>
+                <div style="flex:1;">
+                  <div style="font-size:13px;font-weight:600;color:var(--gray-700);">Billing issue</div>
+                  <div style="font-size:11px;color:var(--gray-400);">Charge, refund, or credits</div>
+                </div>
+                <span style="color:var(--gray-300);">→</span>
+              </div>
+            </div>
+            <div class="wf-card" style="cursor:pointer;padding:14px;">
+              <div class="wf-row">
+                <span style="font-size:18px;">⚠️</span>
+                <div style="flex:1;">
+                  <div style="font-size:13px;font-weight:600;color:var(--gray-700);">Hygiene concern</div>
+                  <div style="font-size:11px;color:var(--gray-400);">Safety or cleanliness issue</div>
+                </div>
+                <span style="color:var(--gray-300);">→</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="wf-nav-bar">
+            <div class="wf-nav-item"><div class="wf-nav-icon"></div><div class="wf-nav-text">Home</div></div>
+            <div class="wf-nav-item"><div class="wf-nav-icon"></div><div class="wf-nav-text">Plan</div></div>
+            <div class="wf-nav-item"><div class="wf-nav-icon"></div><div class="wf-nav-text">Explore</div></div>
+            <div class="wf-nav-item"><div class="wf-nav-icon active"></div><div class="wf-nav-text">Support</div></div>
+            <div class="wf-nav-item"><div class="wf-nav-icon"></div><div class="wf-nav-text">Profile</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================================================ -->
+<!-- ========= SECTION 3: UI — CONSUMER ============= -->
+<!-- ================================================ -->
+<section id="ui-consumer" class="section">
+  <div class="section-header">
+    <div class="badge" style="background:#FF6B35;color:white;">DELIVERABLE 3</div>
+    <h1>UI Screens — Consumer App</h1>
+    <p>High-fidelity screens for the subscriber-facing mobile application</p>
+  </div>
+
+  <div class="ui-grid">
+
+    <!-- UI Screen 1: Home -->
+    <div>
+      <div class="screen-label">Home — Today's Meal</div>
+      <div class="screen-desc">Active subscriber's daily view with live tracking, quick actions, and upcoming meals</div>
+      <div class="ui-phone">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="ui-status-bar">
+            <span>9:41</span>
+            <span>📶 🔋</span>
+          </div>
+          <div class="ui-app-header">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div class="ui-greeting">Good morning</div>
+                <div class="ui-user-name">Priya 👋</div>
+              </div>
+              <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#FF6B35,#FF8F65);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:16px;">P</div>
+            </div>
+          </div>
+
+          <!-- Tracking card -->
+          <div class="ui-tracking-card">
+            <div class="ui-tracking-header">
+              <div>
+                <div class="ui-tracking-title">Lunch is on the way!</div>
+                <div style="font-size:12px;color:var(--gray-500);margin-top:2px;">Rajesh's Kitchen • Paneer Thali</div>
+              </div>
+              <div>
+                <div class="ui-tracking-eta">12 min</div>
+                <div style="font-size:10px;color:var(--gray-400);text-align:right;">ETA 12:28 PM</div>
+              </div>
+            </div>
+            <div class="ui-tracking-steps">
+              <div class="ui-tracking-step">
+                <div class="ui-tracking-dot">✓</div>
+                <div class="ui-tracking-step-label">Ordered</div>
+              </div>
+              <div class="ui-tracking-line"></div>
+              <div class="ui-tracking-step">
+                <div class="ui-tracking-dot">✓</div>
+                <div class="ui-tracking-step-label">Prepared</div>
+              </div>
+              <div class="ui-tracking-line"></div>
+              <div class="ui-tracking-step">
+                <div class="ui-tracking-dot current">🛵</div>
+                <div class="ui-tracking-step-label">On way</div>
+              </div>
+              <div class="ui-tracking-line pending"></div>
+              <div class="ui-tracking-step">
+                <div class="ui-tracking-dot pending">📍</div>
+                <div class="ui-tracking-step-label">Delivered</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick actions -->
+          <div style="display:flex;gap:10px;padding:0 24px;margin-bottom:20px;">
+            <div style="flex:1;padding:12px;background:var(--gray-50);border-radius:12px;text-align:center;border:1px solid var(--gray-100);">
+              <div style="font-size:20px;">⏭️</div>
+              <div style="font-size:11px;font-weight:600;color:var(--gray-600);margin-top:4px;">Skip Tomorrow</div>
+            </div>
+            <div style="flex:1;padding:12px;background:var(--gray-50);border-radius:12px;text-align:center;border:1px solid var(--gray-100);">
+              <div style="font-size:20px;">🔄</div>
+              <div style="font-size:11px;font-weight:600;color:var(--gray-600);margin-top:4px;">Swap Meal</div>
+            </div>
+            <div style="flex:1;padding:12px;background:var(--gray-50);border-radius:12px;text-align:center;border:1px solid var(--gray-100);">
+              <div style="font-size:20px;">📅</div>
+              <div style="font-size:11px;font-weight:600;color:var(--gray-600);margin-top:4px;">View Plan</div>
+            </div>
+          </div>
+
+          <!-- Tonight's dinner -->
+          <div class="ui-section-title">
+            <h3>Tonight's Dinner</h3>
+            <a href="#">Change</a>
+          </div>
+          <div class="meal-slot">
+            <div class="meal-slot-img" style="background:linear-gradient(135deg,#FEF3C7,#FDE68A);">🥘</div>
+            <div class="meal-slot-info">
+              <div class="meal-slot-name">Dal Makhani + Roti + Raita</div>
+              <div class="meal-slot-detail">Mom's Kitchen • 8:00 PM</div>
+            </div>
+            <div class="meal-slot-action">Swap</div>
+          </div>
+
+          <!-- Savings banner -->
+          <div style="margin:0 24px 16px;padding:14px 18px;background:linear-gradient(135deg,#DCFCE7,#BBF7D0);border-radius:14px;display:flex;align-items:center;gap:12px;">
+            <div style="font-size:24px;">💰</div>
+            <div>
+              <div style="font-size:13px;font-weight:700;color:#166534;">You saved ₹2,340 this month</div>
+              <div style="font-size:11px;color:#15803D;">vs ordering on-demand daily</div>
+            </div>
+          </div>
+
+          <div class="ui-bottom-nav">
+            <div class="ui-bottom-nav-item active">
+              <div class="ui-nav-icon">🏠</div>Home
+            </div>
+            <div class="ui-bottom-nav-item">
+              <div class="ui-nav-icon">📅</div>Plan
+            </div>
+            <div class="ui-bottom-nav-item">
+              <div class="ui-nav-icon">🔍</div>Explore
+            </div>
+            <div class="ui-bottom-nav-item">
+              <div class="ui-nav-icon">💬</div>Support
+            </div>
+            <div class="ui-bottom-nav-item">
+              <div class="ui-nav-icon">👤</div>Profile
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UI Screen 2: Meal Plan Calendar -->
+    <div>
+      <div class="screen-label">Weekly Meal Calendar</div>
+      <div class="screen-desc">Visual meal planner with drag-to-swap, skip controls, and credit tracking</div>
+      <div class="ui-phone">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="ui-status-bar">
+            <span>9:41</span>
+            <span>📶 🔋</span>
+          </div>
+          <div class="ui-app-header">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div class="ui-user-name" style="font-size:20px;">My Meal Plan</div>
+              <div style="padding:6px 14px;background:var(--porter-accent);color:white;border-radius:8px;font-size:12px;font-weight:700;">Edit Plan</div>
+            </div>
+            <div style="margin-top:8px;padding:8px 14px;background:var(--gray-50);border-radius:10px;display:flex;justify-content:space-between;font-size:13px;">
+              <span style="color:var(--gray-500);">Credits: <strong style="color:var(--porter-green);">₹120</strong></span>
+              <span style="color:var(--gray-500);">Meals left: <strong style="color:var(--gray-800);">8/12</strong></span>
+            </div>
+          </div>
+
+          <!-- Calendar row -->
+          <div class="ui-calendar">
+            <div class="ui-cal-day has-meal">
+              <div class="day-label">Mon</div>
+              <div class="day-num">9</div>
+            </div>
+            <div class="ui-cal-day active has-meal">
+              <div class="day-label">Tue</div>
+              <div class="day-num">10</div>
+            </div>
+            <div class="ui-cal-day has-meal">
+              <div class="day-label">Wed</div>
+              <div class="day-num">11</div>
+            </div>
+            <div class="ui-cal-day has-meal">
+              <div class="day-label">Thu</div>
+              <div class="day-num">12</div>
+            </div>
+            <div class="ui-cal-day has-meal">
+              <div class="day-label">Fri</div>
+              <div class="day-num">13</div>
+            </div>
+            <div class="ui-cal-day" style="opacity:0.4;">
+              <div class="day-label">Sat</div>
+              <div class="day-num">14</div>
+            </div>
+            <div class="ui-cal-day" style="opacity:0.4;">
+              <div class="day-label">Sun</div>
+              <div class="day-num">15</div>
+            </div>
+          </div>
+
+          <div style="padding:0 24px 8px;">
+            <div style="font-size:14px;font-weight:700;color:var(--gray-800);">Tuesday, June 10</div>
+          </div>
+
+          <!-- Lunch slot -->
+          <div class="meal-slot" style="border-left:4px solid var(--porter-accent);">
+            <div class="meal-slot-img" style="background:linear-gradient(135deg,#FEE2E2,#FECACA);">🍛</div>
+            <div class="meal-slot-info">
+              <div class="meal-slot-name">Paneer Butter Masala Thali</div>
+              <div class="meal-slot-detail">Rajesh's Kitchen • Lunch 12:30 PM</div>
+              <div style="display:flex;gap:4px;margin-top:6px;">
+                <span class="ui-tag veg">Veg</span>
+                <span class="ui-tag popular">Popular</span>
+              </div>
+            </div>
+            <div class="meal-slot-action">Swap</div>
+          </div>
+
+          <!-- Dinner slot -->
+          <div class="meal-slot" style="border-left:4px solid var(--porter-purple);">
+            <div class="meal-slot-img" style="background:linear-gradient(135deg,#EDE9FE,#DDD6FE);">🥗</div>
+            <div class="meal-slot-info">
+              <div class="meal-slot-name">Quinoa Bowl + Soup</div>
+              <div class="meal-slot-detail">FitMeals • Dinner 8:00 PM</div>
+              <div style="display:flex;gap:4px;margin-top:6px;">
+                <span class="ui-tag veg">Veg</span>
+                <span style="font-size:11px;color:var(--gray-400);">420 cal</span>
+              </div>
+            </div>
+            <div class="meal-slot-action">Swap</div>
+          </div>
+
+          <!-- Tomorrow preview -->
+          <div style="padding:16px 24px 8px;">
+            <div style="font-size:14px;font-weight:700;color:var(--gray-800);">Tomorrow Preview</div>
+          </div>
+          <div class="meal-slot" style="opacity:0.7;">
+            <div class="meal-slot-img" style="background:linear-gradient(135deg,#FEF3C7,#FDE68A);">🍱</div>
+            <div class="meal-slot-info">
+              <div class="meal-slot-name">South Indian Thali</div>
+              <div class="meal-slot-detail">Dosa Factory • Lunch 12:30 PM</div>
+            </div>
+            <div class="meal-slot-action" style="border-color:var(--porter-red-light);color:var(--porter-red);">Skip</div>
+          </div>
+
+          <div class="ui-bottom-nav">
+            <div class="ui-bottom-nav-item">
+              <div class="ui-nav-icon">🏠</div>Home
+            </div>
+            <div class="ui-bottom-nav-item active">
+              <div class="ui-nav-icon">📅</div>Plan
+            </div>
+            <div class="ui-bottom-nav-item">
+              <div class="ui-nav-icon">🔍</div>Explore
+            </div>
+            <div class="ui-bottom-nav-item">
+              <div class="ui-nav-icon">💬</div>Support
+            </div>
+            <div class="ui-bottom-nav-item">
+              <div class="ui-nav-icon">👤</div>Profile
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UI Screen 3: Explore / Kitchen Browse -->
+    <div>
+      <div class="screen-label">Explore Kitchens</div>
+      <div class="screen-desc">Discovery screen with personalized recommendations, filters, and kitchen profiles</div>
+      <div class="ui-phone">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="ui-status-bar">
+            <span>9:41</span>
+            <span>📶 🔋</span>
+          </div>
+          <div class="ui-app-header">
+            <div class="ui-user-name" style="font-size:20px;">Explore</div>
+          </div>
+
+          <div class="ui-search">
+            <span>🔍</span> Search kitchens, cuisines, meals...
+          </div>
+
+          <!-- Filter chips -->
+          <div style="display:flex;gap:8px;padding:0 24px;margin-bottom:16px;overflow-x:auto;">
+            <div style="padding:6px 14px;background:var(--porter-blue);color:white;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap;">All</div>
+            <div style="padding:6px 14px;background:white;border:1.5px solid var(--gray-200);border-radius:20px;font-size:12px;font-weight:600;color:var(--gray-600);white-space:nowrap;">🥬 Veg Only</div>
+            <div style="padding:6px 14px;background:white;border:1.5px solid var(--gray-200);border-radius:20px;font-size:12px;font-weight:600;color:var(--gray-600);white-space:nowrap;">🥗 Healthy</div>
+            <div style="padding:6px 14px;background:white;border:1.5px solid var(--gray-200);border-radius:20px;font-size:12px;font-weight:600;color:var(--gray-600);white-space:nowrap;">🍛 South</div>
+          </div>
+
+          <div class="ui-section-title"><h3>Recommended For You</h3></div>
+
+          <!-- Kitchen card 1 -->
+          <div class="ui-meal-card">
+            <div class="ui-meal-img" style="background:linear-gradient(135deg,#FDE68A,#F59E0B);">
+              🍳
+              <div class="time-badge">4.5 ★ (234)</div>
+              <div class="live-badge"><span style="width:6px;height:6px;background:white;border-radius:50;display:inline-block;"></span> Open Now</div>
+            </div>
+            <div class="ui-meal-body">
+              <div class="ui-meal-title">Rajesh's Kitchen</div>
+              <div class="ui-meal-kitchen">North Indian • Thalis • Home Style</div>
+              <div class="ui-meal-meta">
+                <span>📍 1.2 km</span>
+                <span>⏱️ 25 min</span>
+                <span>💰 ₹120-180</span>
+              </div>
+              <div style="display:flex;gap:4px;margin-top:8px;">
+                <span class="ui-tag popular">95% repeat rate</span>
+                <span class="ui-tag veg">Pure Veg</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kitchen card 2 -->
+          <div class="ui-meal-card">
+            <div class="ui-meal-img" style="background:linear-gradient(135deg,#BBF7D0,#22C55E);">
+              🥗
+              <div class="time-badge">4.7 ★ (189)</div>
+            </div>
+            <div class="ui-meal-body">
+              <div class="ui-meal-title">FitMeals Pro</div>
+              <div class="ui-meal-kitchen">Healthy • Bowls • Calorie Counted</div>
+              <div class="ui-meal-meta">
+                <span>📍 2.1 km</span>
+                <span>⏱️ 30 min</span>
+                <span>💰 ₹160-220</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ui-bottom-nav">
+            <div class="ui-bottom-nav-item">
+              <div class="ui-nav-icon">🏠</div>Home
+            </div>
+            <div class="ui-bottom-nav-item">
+              <div class="ui-nav-icon">📅</div>Plan
+            </div>
+            <div class="ui-bottom-nav-item active">
+              <div class="ui-nav-icon">🔍</div>Explore
+            </div>
+            <div class="ui-bottom-nav-item">
+              <div class="ui-nav-icon">💬</div>Support
+            </div>
+            <div class="ui-bottom-nav-item">
+              <div class="ui-nav-icon">👤</div>Profile
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================================================ -->
+<!-- ========= SECTION 4: UI — KITCHEN ============== -->
+<!-- ================================================ -->
+<section id="ui-kitchen" class="section">
+  <div class="section-header">
+    <div class="badge" style="background:var(--porter-blue);color:white;">DELIVERABLE 4</div>
+    <h1>UI Screens — Kitchen Dashboard</h1>
+    <p>High-fidelity desktop dashboard for cloud kitchen operators</p>
+  </div>
+
+  <div class="dashboard-frame">
+    <div class="dash-layout">
+      <div class="dash-sidebar">
+        <div class="dash-logo">
+          <div class="dash-logo-icon">P</div>
+          Porter Kitchen
+        </div>
+        <div class="dash-nav-item active">
+          <div class="dash-nav-icon">📊</div> Dashboard
+        </div>
+        <div class="dash-nav-item">
+          <div class="dash-nav-icon">📋</div> Orders
+        </div>
+        <div class="dash-nav-item">
+          <div class="dash-nav-icon">🍽️</div> Menu
+        </div>
+        <div class="dash-nav-item">
+          <div class="dash-nav-icon">📈</div> Performance
+        </div>
+        <div class="dash-nav-item">
+          <div class="dash-nav-icon">⚙️</div> Capacity
+        </div>
+        <div class="dash-nav-item">
+          <div class="dash-nav-icon">💬</div> Complaints
+        </div>
+        <div class="dash-nav-item">
+          <div class="dash-nav-icon">💰</div> Payouts
+        </div>
+        <div class="dash-nav-item">
+          <div class="dash-nav-icon">⚙️</div> Settings
+        </div>
+      </div>
+      <div class="dash-main">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+          <div>
+            <div style="font-size:14px;color:var(--gray-500);">Welcome back, Rajesh</div>
+            <div style="font-size:22px;font-weight:800;color:var(--gray-900);">Kitchen Dashboard</div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center;">
+            <div style="padding:8px 16px;background:white;border-radius:10px;border:1px solid var(--gray-200);font-size:13px;color:var(--gray-600);font-weight:500;">
+              📅 June 9, 2026
+            </div>
+            <div style="width:36px;height:36px;border-radius:10px;background:var(--porter-accent);display:flex;align-items:center;justify-content:center;color:white;font-size:16px;">🔔</div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-label">Today's Orders</div>
+            <div class="stat-value">127</div>
+            <div class="stat-change up">↑ 12% vs yesterday</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Revenue</div>
+            <div class="stat-value">₹18.4K</div>
+            <div class="stat-change up">↑ 8% vs yesterday</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Avg Rating</div>
+            <div class="stat-value">4.3 ★</div>
+            <div class="stat-change down">↓ 0.1 this week</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Capacity Used</div>
+            <div class="stat-value">78%</div>
+            <div class="stat-change up" style="color:var(--porter-blue);">110/140 meals filled</div>
+          </div>
+        </div>
+
+        <!-- Order chart + Next batch -->
+        <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-bottom:24px;">
+          <div class="chart-placeholder">
+            <div class="chart-title">Orders This Week</div>
+            <div class="chart-bars">
+              <div class="chart-bar" style="height:60%;background:var(--porter-blue);opacity:0.7;"><div class="chart-bar-label">Mon</div></div>
+              <div class="chart-bar" style="height:75%;background:var(--porter-blue);opacity:0.7;"><div class="chart-bar-label">Tue</div></div>
+              <div class="chart-bar" style="height:55%;background:var(--porter-blue);opacity:0.7;"><div class="chart-bar-label">Wed</div></div>
+              <div class="chart-bar" style="height:85%;background:var(--porter-blue);opacity:0.7;"><div class="chart-bar-label">Thu</div></div>
+              <div class="chart-bar" style="height:90%;background:var(--porter-blue);opacity:0.7;"><div class="chart-bar-label">Fri</div></div>
+              <div class="chart-bar" style="height:40%;background:var(--gray-200);"><div class="chart-bar-label">Sat</div></div>
+              <div class="chart-bar" style="height:30%;background:var(--gray-200);"><div class="chart-bar-label">Sun</div></div>
+            </div>
+          </div>
+          <div class="chart-placeholder" style="display:flex;flex-direction:column;justify-content:center;align-items:center;">
+            <div class="chart-title" style="align-self:flex-start;">Next Batch</div>
+            <div style="font-size:42px;font-weight:900;color:var(--porter-accent);">23</div>
+            <div style="font-size:14px;color:var(--gray-500);font-weight:600;">meals to prepare</div>
+            <div style="font-size:12px;color:var(--gray-400);margin-top:4px;">Pickup at 11:15 AM</div>
+            <button class="ui-btn-primary" style="margin-top:16px;width:auto;padding:10px 32px;font-size:13px;">Mark Batch Ready</button>
+          </div>
+        </div>
+
+        <!-- Active Orders Table -->
+        <div style="margin-bottom:24px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <div style="font-size:16px;font-weight:700;color:var(--gray-800);">Active Orders</div>
+            <div style="font-size:13px;color:var(--porter-accent);font-weight:600;cursor:pointer;">View All →</div>
+          </div>
+          <table class="order-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Meal</th>
+                <th>Qty</th>
+                <th>Pickup</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight:600;color:var(--porter-blue);">#ORD-4281</td>
+                <td>Paneer Thali</td>
+                <td>8</td>
+                <td>11:15 AM</td>
+                <td><span class="status-pill preparing">Preparing</span></td>
+              </tr>
+              <tr>
+                <td style="font-weight:600;color:var(--porter-blue);">#ORD-4282</td>
+                <td>Dal Makhani + Roti</td>
+                <td>12</td>
+                <td>11:15 AM</td>
+                <td><span class="status-pill preparing">Preparing</span></td>
+              </tr>
+              <tr>
+                <td style="font-weight:600;color:var(--porter-blue);">#ORD-4283</td>
+                <td>Rajma Chawal</td>
+                <td>3</td>
+                <td>11:15 AM</td>
+                <td><span class="status-pill ready">Ready</span></td>
+              </tr>
+              <tr>
+                <td style="font-weight:600;color:var(--porter-blue);">#ORD-4270</td>
+                <td>Chole Bhature</td>
+                <td>6</td>
+                <td>10:45 AM</td>
+                <td><span class="status-pill picked">Picked Up</span></td>
+              </tr>
+              <tr>
+                <td style="font-weight:600;color:var(--porter-blue);">#ORD-4265</td>
+                <td>Mixed Thali</td>
+                <td>10</td>
+                <td>10:30 AM</td>
+                <td><span class="status-pill delivered">Delivered</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Demand forecast -->
+        <div class="chart-placeholder">
+          <div class="chart-title">📈 Tomorrow's Demand Forecast</div>
+          <div style="display:flex;gap:24px;align-items:center;margin-top:8px;">
+            <div style="text-align:center;">
+              <div style="font-size:28px;font-weight:800;color:var(--porter-blue);">142</div>
+              <div style="font-size:12px;color:var(--gray-500);">Predicted Orders</div>
+            </div>
+            <div style="flex:1;height:1px;background:var(--gray-200);"></div>
+            <div style="text-align:center;">
+              <div style="font-size:28px;font-weight:800;color:var(--porter-green);">92%</div>
+              <div style="font-size:12px;color:var(--gray-500);">Confidence</div>
+            </div>
+            <div style="flex:1;height:1px;background:var(--gray-200);"></div>
+            <div style="text-align:center;">
+              <div style="font-size:28px;font-weight:800;color:var(--porter-accent);">+11%</div>
+              <div style="font-size:12px;color:var(--gray-500);">vs Today</div>
+            </div>
+          </div>
+          <div style="margin-top:12px;padding:10px 14px;background:#FFFBEB;border-radius:8px;font-size:12px;color:#92400E;">
+            💡 <strong>Suggestion:</strong> Consider increasing Paneer Thali capacity by 15 units — trending up 3 consecutive days.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================ -->
+<!-- ========= SECTION 5: UI — OPS ================== -->
+<!-- ================================================ -->
+<section id="ui-ops" class="section">
+  <div class="section-header">
+    <div class="badge" style="background:var(--porter-purple);color:white;">DELIVERABLE 5</div>
+    <h1>UI Screens — Operations Dashboard</h1>
+    <p>Command center for Porter ops team — real-time monitoring, alerts, and zone management</p>
+  </div>
+
+  <div class="dashboard-frame">
+    <div class="dash-layout">
+      <div class="dash-sidebar" style="background:#0F172A;">
+        <div class="dash-logo">
+          <div class="dash-logo-icon" style="background:#EF4444;">⚡</div>
+          Ops Center
+        </div>
+        <div class="dash-nav-item active">
+          <div class="dash-nav-icon">📡</div> Live Pulse
+        </div>
+        <div class="dash-nav-item">
+          <div class="dash-nav-icon">🗺️</div> Zone Map
+        </div>
+        <div class="dash-nav-item">
+          <div class="dash-nav-icon">🏪</div> Kitchens
+        </div>
+        <div class="dash-nav-item">
+          <div class="dash-nav-icon">🛵</div> Fleet
+        </div>
+        <div class="dash-nav-item">
+          <div class="dash-nav-icon">👥</div> Subscribers
+        </div>
+        <div class="dash-nav-item">
+          <div class="dash-nav-icon">🎫</div> Tickets
+        </div>
+        <div class="dash-nav-item">
+          <div class="dash-nav-icon">📊</div> Reports
+        </div>
+      </div>
+      <div class="dash-main">
+
+        <!-- Header -->
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+          <div>
+            <div style="font-size:14px;color:var(--gray-500);">Bangalore • Lunch Slot Active</div>
+            <div style="font-size:22px;font-weight:800;color:var(--gray-900);">Live Operations Pulse</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <div style="width:10px;height:10px;background:var(--porter-green);border-radius:50%;animation:pulse-badge 1.5s infinite;"></div>
+            <span style="font-size:13px;font-weight:600;color:var(--porter-green);">All Systems Operational</span>
+          </div>
+        </div>
+
+        <!-- KPI row -->
+        <div class="stat-grid">
+          <div class="stat-card" style="border-left:4px solid var(--porter-blue);">
+            <div class="stat-label">Active Deliveries</div>
+            <div class="stat-value">4,280</div>
+            <div class="stat-change up">↑ 12% vs last Monday</div>
+          </div>
+          <div class="stat-card" style="border-left:4px solid var(--porter-green);">
+            <div class="stat-label">On-Time Rate</div>
+            <div class="stat-value">94.2%</div>
+            <div class="stat-change down">↓ 0.8% (target: 95%)</div>
+          </div>
+          <div class="stat-card" style="border-left:4px solid var(--porter-accent);">
+            <div class="stat-label">Active Kitchens</div>
+            <div class="stat-value">78/82</div>
+            <div class="stat-change" style="color:var(--porter-yellow);">4 offline</div>
+          </div>
+          <div class="stat-card" style="border-left:4px solid var(--porter-purple);">
+            <div class="stat-label">Open Complaints</div>
+            <div class="stat-value">7</div>
+            <div class="stat-change up">Avg resolution: 18 min</div>
+          </div>
+        </div>
+
+        <!-- Alerts + Zone Heatmap -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;">
+          <!-- Alerts -->
+          <div>
+            <div style="font-size:16px;font-weight:700;color:var(--gray-800);margin-bottom:12px;">
+              ⚠️ Active Alerts
+            </div>
+            <div class="ops-alert-card critical">
+              <div class="ops-alert-icon">🚨</div>
+              <div class="ops-alert-text">
+                <div class="ops-alert-title">Kitchen #23 — 4 late-packaging flags</div>
+                <div class="ops-alert-desc">Avg prep delay: 22 min. Affecting 12 subscribers today.</div>
+              </div>
+              <div class="ops-alert-time">3 min ago</div>
+            </div>
+            <div class="ops-alert-card warning">
+              <div class="ops-alert-icon">⚡</div>
+              <div class="ops-alert-text">
+                <div class="ops-alert-title">Zone BTM Layout — Rider shortage</div>
+                <div class="ops-alert-desc">3 additional riders needed. 15 deliveries at risk of delay.</div>
+              </div>
+              <div class="ops-alert-time">8 min ago</div>
+            </div>
+            <div class="ops-alert-card warning">
+              <div class="ops-alert-icon">📉</div>
+              <div class="ops-alert-text">
+                <div class="ops-alert-title">Subscriber churn spike detected</div>
+                <div class="ops-alert-desc">+15% skip rate vs last week. Possible menu fatigue.</div>
+              </div>
+              <div class="ops-alert-time">1 hr ago</div>
+            </div>
+            <div class="ops-alert-card info">
+              <div class="ops-alert-icon">ℹ️</div>
+              <div class="ops-alert-text">
+                <div class="ops-alert-title">New kitchen approved — "Dosa Factory"</div>
+                <div class="ops-alert-desc">Sandbox mode active. First batch: tomorrow lunch slot.</div>
+              </div>
+              <div class="ops-alert-time">2 hr ago</div>
+            </div>
+          </div>
+
+          <!-- Zone Health -->
+          <div>
+            <div style="font-size:16px;font-weight:700;color:var(--gray-800);margin-bottom:12px;">
+              🗺️ Zone Health Matrix
+            </div>
+            <div style="background:white;border-radius:14px;padding:16px;border:1px solid var(--gray-100);">
+              <div style="display:grid;grid-template-columns:auto repeat(4,1fr);gap:4px;font-size:11px;">
+                <!-- Header -->
+                <div style="font-weight:700;color:var(--gray-500);padding:4px 8px;"></div>
+                <div style="font-weight:700;color:var(--gray-500);text-align:center;padding:4px;">Orders</div>
+                <div style="font-weight:700;color:var(--gray-500);text-align:center;padding:4px;">On-Time</div>
+                <div style="font-weight:700;color:var(--gray-500);text-align:center;padding:4px;">Riders</div>
+                <div style="font-weight:700;color:var(--gray-500);text-align:center;padding:4px;">Rating</div>
+                <!-- HSR -->
+                <div style="font-weight:700;color:var(--gray-700);padding:6px 8px;">HSR Layout</div>
+                <div style="text-align:center;padding:6px;background:#DCFCE7;border-radius:6px;font-weight:700;color:#166534;">842</div>
+                <div style="text-align:center;padding:6px;background:#DCFCE7;border-radius:6px;font-weight:700;color:#166534;">96%</div>
+                <div style="text-align:center;padding:6px;background:#DCFCE7;border-radius:6px;font-weight:700;color:#166534;">32</div>
+                <div style="text-align:center;padding:6px;background:#DCFCE7;border-radius:6px;font-weight:700;color:#166534;">4.5</div>
+                <!-- Koramangala -->
+                <div style="font-weight:700;color:var(--gray-700);padding:6px 8px;">Koramangala</div>
+                <div style="text-align:center;padding:6px;background:#DCFCE7;border-radius:6px;font-weight:700;color:#166534;">756</div>
+                <div style="text-align:center;padding:6px;background:#FEF3C7;border-radius:6px;font-weight:700;color:#92400E;">91%</div>
+                <div style="text-align:center;padding:6px;background:#DCFCE7;border-radius:6px;font-weight:700;color:#166534;">28</div>
+                <div style="text-align:center;padding:6px;background:#DCFCE7;border-radius:6px;font-weight:700;color:#166534;">4.3</div>
+                <!-- Indiranagar -->
+                <div style="font-weight:700;color:var(--gray-700);padding:6px 8px;">Indiranagar</div>
+                <div style="text-align:center;padding:6px;background:#DCFCE7;border-radius:6px;font-weight:700;color:#166534;">623</div>
+                <div style="text-align:center;padding:6px;background:#DCFCE7;border-radius:6px;font-weight:700;color:#166534;">95%</div>
+                <div style="text-align:center;padding:6px;background:#FEF3C7;border-radius:6px;font-weight:700;color:#92400E;">18</div>
+                <div style="text-align:center;padding:6px;background:#DCFCE7;border-radius:6px;font-weight:700;color:#166534;">4.4</div>
+                <!-- BTM -->
+                <div style="font-weight:700;color:var(--gray-700);padding:6px 8px;">BTM Layout</div>
+                <div style="text-align:center;padding:6px;background:#FEF3C7;border-radius:6px;font-weight:700;color:#92400E;">534</div>
+                <div style="text-align:center;padding:6px;background:#FEE2E2;border-radius:6px;font-weight:700;color:#991B1B;">84%</div>
+                <div style="text-align:center;padding:6px;background:#FEE2E2;border-radius:6px;font-weight:700;color:#991B1B;">12</div>
+                <div style="text-align:center;padding:6px;background:#FEF3C7;border-radius:6px;font-weight:700;color:#92400E;">3.9</div>
+                <!-- Whitefield -->
+                <div style="font-weight:700;color:var(--gray-700);padding:6px 8px;">Whitefield</div>
+                <div style="text-align:center;padding:6px;background:#DCFCE7;border-radius:6px;font-weight:700;color:#166534;">1,525</div>
+                <div style="text-align:center;padding:6px;background:#DCFCE7;border-radius:6px;font-weight:700;color:#166534;">97%</div>
+                <div style="text-align:center;padding:6px;background:#DCFCE7;border-radius:6px;font-weight:700;color:#166534;">48</div>
+                <div style="text-align:center;padding:6px;background:#DCFCE7;border-radius:6px;font-weight:700;color:#166534;">4.6</div>
+              </div>
+            </div>
+
+            <!-- Kitchen leaderboard -->
+            <div style="margin-top:16px;background:white;border-radius:14px;padding:16px;border:1px solid var(--gray-100);">
+              <div style="font-size:14px;font-weight:700;color:var(--gray-800);margin-bottom:12px;">🏆 Top Kitchens Today</div>
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+                <span style="font-size:16px;">🥇</span>
+                <span style="flex:1;font-size:13px;font-weight:600;color:var(--gray-700);">FitMeals Pro</span>
+                <span style="font-size:12px;font-weight:700;color:var(--porter-green);">4.8★ • 100% on-time</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+                <span style="font-size:16px;">🥈</span>
+                <span style="flex:1;font-size:13px;font-weight:600;color:var(--gray-700);">Rajesh's Kitchen</span>
+                <span style="font-size:12px;font-weight:700;color:var(--porter-green);">4.5★ • 97% on-time</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span style="font-size:16px;">🥉</span>
+                <span style="flex:1;font-size:13px;font-weight:600;color:var(--gray-700);">Mom's Kitchen</span>
+                <span style="font-size:12px;font-weight:700;color:var(--porter-green);">4.4★ • 95% on-time</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Complaint queue -->
+        <div style="font-size:16px;font-weight:700;color:var(--gray-800);margin-bottom:12px;">
+          🎫 Complaint Queue (7 open)
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="complaint-card">
+            <div class="complaint-header">
+              <div class="complaint-id">#TKT-8834</div>
+              <div class="complaint-priority high">HIGH</div>
+            </div>
+            <div class="complaint-body">Wrong order delivered — received non-veg instead of veg thali</div>
+            <div class="complaint-meta">
+              <span>🕐 12 min ago</span>
+              <span>👤 Subscriber #2847</span>
+              <span>🏪 Kitchen #23</span>
+            </div>
+          </div>
+          <div class="complaint-card">
+            <div class="complaint-header">
+              <div class="complaint-id">#TKT-8833</div>
+              <div class="complaint-priority medium">MEDIUM</div>
+            </div>
+            <div class="complaint-body">Delivery 25 min late — rider took detour</div>
+            <div class="complaint-meta">
+              <span>🕐 28 min ago</span>
+              <span>👤 Subscriber #3102</span>
+              <span>🛵 Rider #R-156</span>
+            </div>
+          </div>
+          <div class="complaint-card">
+            <div class="complaint-header">
+              <div class="complaint-id">#TKT-8832</div>
+              <div class="complaint-priority low">LOW</div>
+            </div>
+            <div class="complaint-body">Quantity slightly less than usual — dal portion small</div>
+            <div class="complaint-meta">
+              <span>🕐 45 min ago</span>
+              <span>👤 Subscriber #1893</span>
+              <span>🏪 Kitchen #15</span>
+            </div>
+          </div>
+          <div class="complaint-card">
+            <div class="complaint-header">
+              <div class="complaint-id">#TKT-8831</div>
+              <div class="complaint-priority medium">MEDIUM</div>
+            </div>
+            <div class="complaint-body">Food arrived cold — possible insulation issue</div>
+            <div class="complaint-meta">
+              <span>🕐 1 hr ago</span>
+              <span>👤 Subscriber #4201</span>
+              <span>🛵 Rider #R-089</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function showFlow(id) {
+  document.querySelectorAll('.flow-diagram').forEach(f => f.classList.remove('active'));
+  document.querySelectorAll('.flow-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>
